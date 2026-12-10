@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexusAI Pricing - Simple, transparent pricing for teams of all sizes. Starter Free, Pro Team, and Enterprise plans.">
+  <title>Pricing & Plans — NexusAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="loading-screen" id="loading-screen">
+    <div class="loader-logo-wrap">
+      <svg class="loader-svg" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="url(#ldr-grad)" stroke-width="3" stroke-dasharray="6 3"/>
+        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="url(#ldr-grad-2)"/>
+        <circle cx="20" cy="20" r="4" fill="#00E5C3"/>
+        <defs>
+          <linearGradient id="ldr-grad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#00C2A8"/><stop offset="0.5" stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+          <linearGradient id="ldr-grad-2" x1="12" y1="12" x2="28" y2="28"><stop stop-color="#00C2A8" stop-opacity="0.8"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0.4"/></linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="ambient-glow blob-1"></div>
+  <div class="ambient-glow blob-2"></div>
+  <div class="mouse-spotlight" id="mouse-spotlight"></div>
+
+  <!-- Header Navigation -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" id="navbar">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon-wrap">
+          <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="url(#logo-grad-1)" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="url(#logo-grad-2)"/>
+            <circle cx="20" cy="20" r="4" fill="#00E5C3"/>
+            <defs>
+              <linearGradient id="logo-grad-1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#00C2A8"/><stop offset="0.5" stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+              <linearGradient id="logo-grad-2" x1="12" y1="12" x2="28" y2="28"><stop stop-color="#00C2A8" stop-opacity="0.8"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0.4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Nexus<span class="gradient-text">AI</span></span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="pricing.html" class="nav-link active">Pricing</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ</a></li>
+        <li><a href="help.html" class="nav-link">Help</a></li>
+        <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="signup.html" class="btn-primary nav-cta"><span>Sign Up</span></a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu-drawer" id="mobile-drawer">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About</a></li>
+        <li><a href="features.html" class="mobile-link">Features</a></li>
+        <li><a href="pricing.html" class="mobile-link active">Pricing</a></li>
+        <li><a href="faq.html" class="mobile-link">FAQ</a></li>
+        <li><a href="help.html" class="mobile-link">Help</a></li>
+        <li><a href="contact.html" class="mobile-link">Contact Us</a></li>
+      </ul>
+      <div class="mobile-drawer-actions">
+        <a href="login.html" class="btn-login block">Login</a>
+        <a href="signup.html" class="btn-primary block">Sign Up Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header-section">
+      <div class="container">
+        <span class="page-badge">TRANSPARENT PRICING</span>
+        <h1 class="page-title">Predictable Pricing for <span class="gradient-text">Unstoppable Growth</span></h1>
+        <p class="page-subtitle">Choose the plan that fits your execution tier. Upgrade or cancel anytime with zero lock-in.</p>
+
+        <!-- Pricing Toggle Switch -->
+        <div class="pricing-toggle-wrap">
+          <span class="toggle-label active" id="label-monthly">Monthly</span>
+          <label class="switch-control">
+            <input type="checkbox" id="pricing-toggle">
+            <span class="switch-slider"></span>
+          </label>
+          <span class="toggle-label" id="label-yearly">
+            Yearly
+            <span class="discount-badge">SAVE 20%</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Cards Grid -->
+    <section class="pricing-section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <div class="price-card">
+            <div class="price-header">
+              <span class="plan-name">Starter</span>
+              <p class="plan-desc">For indie hackers and developers exploring AI capabilities.</p>
+              <div class="price-amount"><span class="currency">$</span><span class="val">0</span><span class="period">/month</span></div>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> 10,000 Neural Tokens / mo</li>
+              <li><span class="check">✓</span> 1 Developer Seat</li>
+              <li><span class="check">✓</span> Standard Latency (80ms)</li>
+              <li><span class="check">✓</span> Community Discord Support</li>
+              <li class="disabled"><span class="cross">✕</span> Autonomous Agents</li>
+              <li class="disabled"><span class="cross">✕</span> SOC2 Security Audit</li>
+            </ul>
+            <a href="signup.html" class="btn-secondary block">Start Free</a>
+          </div>
+
+          <!-- Pro Team (Highlighted) -->
+          <div class="price-card pro-card">
+            <div class="popular-badge">MOST POPULAR</div>
+            <div class="price-header">
+              <span class="plan-name gradient-text">Pro Team</span>
+              <p class="plan-desc">For fast-growing startups and scaling product engineering teams.</p>
+              <div class="price-amount"><span class="currency">$</span><span class="val" id="pro-price" data-monthly="29" data-yearly="23">29</span><span class="period">/month</span></div>
+              <span class="billing-note" id="pro-billing-note">Billed monthly</span>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> 500,000 Neural Tokens / mo</li>
+              <li><span class="check">✓</span> Up to 5 Team Seats</li>
+              <li><span class="check">✓</span> Edge Neural Latency (12ms)</li>
+              <li><span class="check">✓</span> 10 Autonomous AI Agents</li>
+              <li><span class="check">✓</span> 100+ Ecosystem Webhooks</li>
+              <li><span class="check">✓</span> 24/7 Priority Support</li>
+            </ul>
+            <a href="signup.html" class="btn-primary block"><span>Get Started Pro</span></a>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="price-card">
+            <div class="price-header">
+              <span class="plan-name">Enterprise</span>
+              <p class="plan-desc">For mission-critical applications requiring custom SLAs & dedicated GPUs.</p>
+              <div class="price-amount"><span class="val-text">Custom</span></div>
+              <span class="billing-note">Custom annual contract</span>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Unlimited Neural Tokens</li>
+              <li><span class="check">✓</span> Unlimited Seats & Workspaces</li>
+              <li><span class="check">✓</span> Dedicated GPU Instance Clusters</li>
+              <li><span class="check">✓</span> 99.99% Guaranteed SLA</li>
+              <li><span class="check">✓</span> Custom Fine-Tuned LLMs</li>
+              <li><span class="check">✓</span> Dedicated Solutions Engineer</li>
+            </ul>
+            <a href="contact.html" class="btn-secondary block">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Comparison Table -->
+    <section class="comparison-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-badge">FEATURE MATRIX</div>
+          <h2 class="section-title">Compare All Plan Features</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Features</th>
+                <th>Starter ($0)</th>
+                <th>Pro Team ($29/mo)</th>
+                <th>Enterprise (Custom)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4" class="feature-cat">Core Capabilities</td></tr>
+              <tr><td>Monthly Neural Tokens</td><td>10,000</td><td>500,000</td><td>Unlimited</td></tr>
+              <tr><td>Average Latency</td><td>80ms</td><td>12ms Edge</td><td>Sub-10ms Dedicated</td></tr>
+              <tr><td>Autonomous Agents</td><td>✕</td><td>10 Active Agents</td><td>Unlimited Custom Agents</td></tr>
+              
+              <tr><td colspan="4" class="feature-cat">Security & Compliance</td></tr>
+              <tr><td>Data Encryption</td><td>AES-256</td><td>AES-256 + TLS 1.3</td><td>Dedicated VPC + AES-256</td></tr>
+              <tr><td>SOC2 Type II Audit</td><td>✕</td><td>✓</td><td>✓ + Custom Audit Export</td></tr>
+              <tr><td>Data Training Retention</td><td>Zero Retention</td><td>Zero Retention</td><td>Zero Retention + Private GPU</td></tr>
+
+              <tr><td colspan="4" class="feature-cat">Support & SLA</td></tr>
+              <tr><td>Support Channel</td><td>Discord Community</td><td>24/7 Priority Email/Chat</td><td>Dedicated TAM + Slack Connect</td></tr>
+              <tr><td>Uptime SLA Guarantee</td><td>99.5%</td><td>99.9%</td><td>99.99% Financial SLA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><span class="logo-text">Nexus<span class="gradient-text">AI</span></span></a>
+          <p class="footer-desc">The Future of AI Starts Here. Enterprise autonomous agents and predictive analytics.</p>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+          <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div class="footer-col"><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="help.html">Help Center</a></li></ul></div>
+          <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign Up</a></li></ul></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year-target">2026</span> NexusAI Inc. All rights reserved.</p>
+        <div class="legal-links"><a href="faq.html">Privacy</a><a href="faq.html">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+  <script src="js/script.js"></script>
+</body>
+</html>

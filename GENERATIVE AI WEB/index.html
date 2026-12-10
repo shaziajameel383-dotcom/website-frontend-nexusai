@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexusAI - The Future of AI Starts Here. Enterprise-grade autonomous agents, predictive analytics, and low-latency infrastructure.">
+  <meta name="keywords" content="NexusAI, AI SaaS, Artificial Intelligence, AI Copilot, Predictive Analytics, AI Automation">
+  <title>NexusAI — The Future of AI Starts Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loading-screen">
+    <div class="loader-logo-wrap">
+      <svg class="loader-svg" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="url(#ldr-grad)" stroke-width="3" stroke-dasharray="6 3"/>
+        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="url(#ldr-grad-2)"/>
+        <circle cx="20" cy="20" r="4" fill="#00E5C3"/>
+        <defs>
+          <linearGradient id="ldr-grad" x1="0" y1="0" x2="40" y2="40">
+            <stop stop-color="#00C2A8"/><stop offset="0.5" stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/>
+          </linearGradient>
+          <linearGradient id="ldr-grad-2" x1="12" y1="12" x2="28" y2="28">
+            <stop stop-color="#00C2A8" stop-opacity="0.8"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0.4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+  <!-- Custom Cursor & Ambient Background -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="ambient-glow blob-1"></div>
+  <div class="ambient-glow blob-2"></div>
+  <div class="ambient-glow blob-3"></div>
+  <div class="mouse-spotlight" id="mouse-spotlight"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" id="navbar">
+      <a href="index.html" class="nav-logo" aria-label="NexusAI Homepage">
+        <div class="logo-icon-wrap">
+          <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="url(#logo-grad-1)" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="url(#logo-grad-2)"/>
+            <circle cx="20" cy="20" r="4" fill="#00E5C3"/>
+            <defs>
+              <linearGradient id="logo-grad-1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#00C2A8"/><stop offset="0.5" stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+              <linearGradient id="logo-grad-2" x1="12" y1="12" x2="28" y2="28"><stop stop-color="#00C2A8" stop-opacity="0.8"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0.4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Nexus<span class="gradient-text">AI</span></span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ</a></li>
+        <li><a href="help.html" class="nav-link">Help</a></li>
+        <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="signup.html" class="btn-primary nav-cta">
+          <span>Sign Up</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu-drawer" id="mobile-drawer">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About</a></li>
+        <li><a href="features.html" class="mobile-link">Features</a></li>
+        <li><a href="pricing.html" class="mobile-link">Pricing</a></li>
+        <li><a href="faq.html" class="mobile-link">FAQ</a></li>
+        <li><a href="help.html" class="mobile-link">Help</a></li>
+        <li><a href="contact.html" class="mobile-link">Contact Us</a></li>
+      </ul>
+      <div class="mobile-drawer-actions">
+        <a href="login.html" class="btn-login block">Login</a>
+        <a href="signup.html" class="btn-primary block">Sign Up Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span class="badge-icon">✨</span>
+          <span class="badge-text">Powered by Neural AI Engine 3.0</span>
+          <span class="badge-arrow">→</span>
+        </div>
+
+        <h1 class="hero-title">
+          Build Smarter with <br>
+          <span class="gradient-text animated-shimmer">Artificial Intelligence</span>
+        </h1>
+        <p class="hero-subtitle">
+          Empower your team with autonomous AI agents, real-time predictive analytics, and instant workflow automation. Scale 10x faster.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="signup.html" class="btn-primary btn-large">
+            <span>Start Free</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="features.html" class="btn-secondary btn-large">
+            <div class="play-icon-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span>Watch Demo</span>
+          </a>
+        </div>
+
+        <!-- Dashboard Glass Mockup -->
+        <div class="dashboard-mockup-wrapper">
+          <div class="dashboard-glass-frame">
+            <div class="dash-header">
+              <div class="dash-window-dots">
+                <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+              </div>
+              <div class="dash-search-bar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <span>nexus.ai/dashboard/overview</span>
+              </div>
+              <div class="dash-status-pill">
+                <span class="status-pulse"></span>
+                <span>AI Engine Active</span>
+              </div>
+            </div>
+
+            <div class="dash-body">
+              <aside class="dash-sidebar">
+                <div class="side-item active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                <div class="side-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                <div class="side-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+              </aside>
+
+              <div class="dash-main-grid">
+                <div class="dash-stats-row">
+                  <div class="dash-card"><span class="dash-label">Token Throughput</span><div class="dash-val-group"><span class="dash-number">1.42M</span><span class="dash-trend positive">+28.4%</span></div></div>
+                  <div class="dash-card"><span class="dash-label">Avg API Latency</span><div class="dash-val-group"><span class="dash-number">12ms</span><span class="dash-trend positive">-65%</span></div></div>
+                  <div class="dash-card"><span class="dash-label">Autonomous Agents</span><div class="dash-val-group"><span class="dash-number">48/50</span><span class="dash-badge-status">Running</span></div></div>
+                </div>
+
+                <div class="dash-charts-row">
+                  <div class="dash-card chart-card">
+                    <div class="chart-header"><h3>Real-time Inference Speed</h3><span class="live-tag">LIVE</span></div>
+                    <div class="svg-chart-container">
+                      <svg class="line-chart-svg" viewBox="0 0 500 150">
+                        <defs><linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00C2A8" stop-opacity="0.4"/><stop offset="100%" stop-color="#00C2A8" stop-opacity="0"/></linearGradient></defs>
+                        <path d="M0,130 Q70,90 140,110 T280,40 T420,60 L500,20 L500,150 L0,150 Z" fill="url(#chartGrad)" />
+                        <path d="M0,130 Q70,90 140,110 T280,40 T420,60 L500,20" fill="none" stroke="#00C2A8" stroke-width="3" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="dash-card copilot-card">
+                    <div class="copilot-header"><span class="copilot-dot"></span><span>Nexus Copilot v3</span></div>
+                    <div class="copilot-messages">
+                      <div class="msg user-msg"><span class="msg-sender">User</span><p>Analyze API anomalies and deploy failover node.</p></div>
+                      <div class="msg ai-msg"><span class="msg-sender gradient-text">NexusAI</span><p>Rerouted 45,000 requests to EU-West cluster. Latency 11ms.</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-top-left"><span class="badge-icon">🚀</span><div class="badge-info"><span class="title">Speed Boost</span><span class="sub">+450% Performance</span></div></div>
+          <div class="floating-badge badge-top-right"><span class="badge-icon">🔒</span><div class="badge-info"><span class="title">SOC2 Certified</span><span class="sub">Encrypted Data</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUSTED COMPANIES -->
+    <section class="partners-section">
+      <div class="container">
+        <h2 class="partners-title">TRUSTED BY 100,000+ TEAMS & INNOVATORS WORLDWIDE</h2>
+        <div class="partners-grid">
+          <div class="partner-card" title="Google"><svg width="110" height="32" viewBox="0 0 120 36" fill="currentColor"><path d="M14.2 16.2v4.8h11.5c-.5 3-3.4 8.7-11.5 8.7-6.9 0-12.6-5.7-12.6-12.7S7.3 4.3 14.2 4.3c4 0 6.6 1.7 8.1 3.1l3.8-3.7C23.7 1.4 19.4 0 14.2 0 6.4 0 0 6.4 0 14.2s6.4 14.2 14.2 14.2c8.2 0 13.6-5.8 13.6-13.9 0-1-.1-1.7-.3-2.3H14.2z"/></svg></div>
+          <div class="partner-card" title="Microsoft"><svg width="110" height="32" viewBox="0 0 120 36" fill="currentColor"><path d="M0 0h16v16H0zM18 0h16v16H18zM0 18h16v16H0zM18 18h16v16H18z"/><text x="42" y="24" font-weight="700" font-size="20">Microsoft</text></svg></div>
+          <div class="partner-card" title="OpenAI"><svg width="110" height="32" viewBox="0 0 120 36" fill="currentColor"><path d="M28 14.5a8.4 8.4 0 0 0-.7-6.2 8.6 8.6 0 0 0-7.8-4.3 8.5 8.5 0 0 0-6.1-2.6A8.5 8.5 0 0 0 5 6a8.4 8.4 0 0 0-5.7 4.3 8.6 8.6 0 0 0 .7 8.9A8.4 8.4 0 0 0 23 26a8.4 8.4 0 0 0 5.7-4.3 8.6 8.6 0 0 0-.7-7.2z"/><text x="36" y="24" font-weight="700" font-size="20">OpenAI</text></svg></div>
+          <div class="partner-card" title="GitHub"><svg width="100" height="32" viewBox="0 0 110 36" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/><text x="30" y="24" font-weight="700" font-size="20">GitHub</text></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO FEATURES -->
+    <section class="features-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-badge">ENGINEERED FOR EXCELLENCE</div>
+          <h2 class="section-title">Architected for Next-Gen Intelligence</h2>
+          <p class="section-subtitle">Automate workflows, analyze complex datasets, and deploy autonomous AI agents.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-wide">
+            <div class="bento-header"><div class="bento-icon-box gradient-cyan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/></svg></div><span class="bento-tag">CORE ENGINE</span></div>
+            <div class="bento-content"><h3>Autonomous AI Automation</h3><p>Self-healing autonomous agents that monitor tasks, trigger multi-step workflows, and execute code instantly.</p></div>
+          </div>
+          <div class="bento-card">
+            <div class="bento-header"><div class="bento-icon-box gradient-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg></div></div>
+            <div class="bento-content"><h3>Predictive Analytics</h3><p>Forecast token usage and cost spikes with 99.4% accuracy.</p></div>
+          </div>
+          <div class="bento-card">
+            <div class="bento-header"><div class="bento-icon-box gradient-purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div></div>
+            <div class="bento-content"><h3>AI Copilot</h3><p>Process 2M context tokens across codebases and SQL schemas.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE STATS -->
+    <section class="stats-section" id="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-number-wrap"><span class="counter" data-target="100000">0</span><span class="stat-plus">+</span></div><span class="stat-label">Active Users Worldwide</span></div>
+          <div class="stat-box"><div class="stat-number-wrap"><span class="counter-decimal" data-target="99.99">0.00</span><span class="stat-percent">%</span></div><span class="stat-label">Guaranteed Uptime SLA</span></div>
+          <div class="stat-box"><div class="stat-number-wrap"><span class="counter" data-target="15">0</span><span class="stat-unit">M+</span></div><span class="stat-label">Daily API Requests</span></div>
+          <div class="stat-box"><div class="stat-number-wrap"><span class="counter" data-target="120">0</span><span class="stat-plus">+</span></div><span class="stat-label">Countries Deployed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-glow-bg"></div>
+          <h2 class="cta-title">Ready to Supercharge Your Productivity?</h2>
+          <p class="cta-subtitle">Join 100,000+ engineers standardizing their AI stack with NexusAI.</p>
+          <div class="cta-buttons">
+            <a href="signup.html" class="btn-primary btn-large"><span>Start Free Trial</span></a>
+            <a href="contact.html" class="btn-secondary btn-large"><span>Book Demo</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><span class="logo-text">Nexus<span class="gradient-text">AI</span></span></a>
+          <p class="footer-desc">The Future of AI Starts Here. Low-latency infrastructure and autonomous agents.</p>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+          <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div class="footer-col"><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="help.html">Help Center</a></li></ul></div>
+          <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign Up</a></li></ul></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year-target">2026</span> NexusAI Inc. All rights reserved.</p>
+        <div class="legal-links"><a href="faq.html">Privacy</a><a href="faq.html">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+  <script src="js/script.js"></script>
+</body>
+</html>
