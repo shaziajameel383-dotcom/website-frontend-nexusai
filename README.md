@@ -59,7 +59,7 @@ No installation needed.
 
 1. Download or clone the repository
    ```
-   git clone https://github.com/shazia-dev-official/website-frontend-nexusai.git
+   git clone https://github.com/shaziajameel383-dotcom/website-frontend-nexusai.git
    ```
 2. Open the folder
 3. Double click `index.html` to open it in your browser
